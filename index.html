@@ -13,7 +13,7 @@
 -->
 <script>
   window.CONFIG = {
-    PRECO: "R$ 37",
+    PRECO: "R$ 37,90",
     PRECO_DE: "R$ 97",
     LINK_COMPRA: "https://pay.kiwify.com.br/4vZO7D6"
   };
@@ -89,6 +89,21 @@
   summary { font-weight:800; cursor:pointer; color:var(--texto); }
   details p { margin:10px 0 0; }
 
+  /* Edição Carnaval (some sozinha depois de 9/2/2027) */
+  .faixa-carnaval { background:linear-gradient(90deg,#D9668B,#8E6BBF 35%,#4FAE8F 70%,#E8806A); color:#fff; text-align:center; font-weight:800; font-size:15px; padding:10px 16px; letter-spacing:.02em; }
+  .faixa-carnaval b { font-size:17px; }
+  .selo.carnaval { color:#fff; border-color:transparent; background:linear-gradient(90deg,#D9668B,#8E6BBF); }
+  .gancho { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(22px,3vw,28px); color:var(--texto); margin:-4px 0 14px; }
+  .contagem { display:flex; gap:10px; margin:0 0 26px; flex-wrap:wrap; }
+  .contagem div { background:#fff; border-radius:14px; padding:10px 14px; min-width:76px; text-align:center; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--suave); box-shadow:0 6px 18px rgba(142,107,191,.14); }
+  .contagem b { display:block; font-family:'Playfair Display',serif; font-size:34px; color:var(--rosa); line-height:1.1; letter-spacing:0; }
+  .caixa-oferta .contagem { justify-content:center; margin:6px 0 22px; }
+  .confete { position:absolute; width:12px; height:12px; border-radius:3px; opacity:.55; pointer-events:none; }
+  .hero { position:relative; }
+  .hero .wrap { position:relative; z-index:1; }
+  .pos-carnaval { display:none; }
+  .fim-carnaval .so-carnaval { display:none !important; }
+  .fim-carnaval .pos-carnaval { display:inline-block; }
   footer { text-align:center; padding:40px 20px 60px; color:var(--suave); font-size:13px; }
   footer p { max-width:720px; margin:0 auto 8px; }
   .fixo { position:fixed; left:0; right:0; bottom:0; background:rgba(255,255,255,.96); box-shadow:0 -6px 20px rgba(0,0,0,.08); padding:10px 16px; display:none; justify-content:center; align-items:center; gap:14px; z-index:9; }
@@ -98,19 +113,26 @@
 </head>
 <body>
 
+<div class="faixa-carnaval so-carnaval">🎉 Edição Carnaval 2027 · faltam <b class="js-dias">--</b> dias para o Carnaval</div>
+
 <header class="hero">
   <div class="wrap">
     <div class="txt">
-      <span class="selo">Ebook · guia completo de 4 semanas</span>
+      <span class="selo carnaval so-carnaval">Edição Carnaval 2027</span>
+      <span class="selo pos-carnaval">Ebook · guia completo de 4 semanas</span>
       <h1>Emagreça<em>Sem Sofrer</em></h1>
-      <p class="lead">Receitas leves, treinos que você faz em casa e um plano de 4 semanas baseado no que a ciência comprova. Sem dieta maluca, sem passar fome.</p>
+      <p class="gancho so-carnaval">Desafio Carnaval: 4 semanas de receitas e treinos em casa</p>
+      <div class="contagem so-carnaval js-contagem" aria-label="Contagem regressiva até o Carnaval">
+        <div><b class="js-d">--</b>dias</div><div><b class="js-h">--</b>horas</div><div><b class="js-m">--</b>min</div><div><b class="js-s">--</b>seg</div>
+      </div>
+      <p class="lead"><span class="so-carnaval js-prazo">Comece até 12 de janeiro e dá tempo de fazer o plano completo antes do Carnaval. </span>Receitas leves, treinos que você faz em casa e um plano de 4 semanas baseado no que a ciência comprova. Sem dieta maluca, sem passar fome.</p>
       <div class="numeros">
         <div><b>15</b>receitas leves</div>
         <div><b>2</b>circuitos em casa</div>
         <div><b>4</b>semanas de plano</div>
       </div>
       <a class="btn js-comprar" href="#comprar">Quero meu ebook</a>
-      <div class="preco-mini">Por apenas <strong class="js-preco">R$ 37</strong> · acesso imediato em PDF</div>
+      <div class="preco-mini">Por apenas <strong class="js-preco">R$ 37,90</strong> · acesso imediato em PDF</div>
     </div>
     <div class="livro"><img src="capa.jpg" alt="Capa do ebook Emagreça Sem Sofrer"></div>
   </div>
@@ -180,7 +202,8 @@
 <section class="oferta" id="comprar">
   <div class="wrap">
     <div class="caixa-oferta">
-      <span class="selo">Oferta de lançamento</span>
+      <span class="selo carnaval so-carnaval">Oferta Edição Carnaval</span>
+      <span class="selo pos-carnaval">Oferta de lançamento</span>
       <h2 style="margin-top:16px">Emagreça Sem Sofrer</h2>
       <ul>
         <li>Ebook completo em PDF, com 22 páginas</li>
@@ -190,8 +213,11 @@
         <li>Passo a passo para calcular sua meta de calorias</li>
         <li>Leia no celular, no computador ou imprima</li>
       </ul>
+      <div class="contagem so-carnaval" aria-label="Tempo até o Carnaval">
+        <div><b class="js-d">--</b>dias</div><div><b class="js-h">--</b>horas</div><div><b class="js-m">--</b>min</div><div><b class="js-s">--</b>seg</div>
+      </div>
       <div class="de">De <span class="js-preco-de">R$ 97</span></div>
-      <div class="por js-preco">R$ 37</div>
+      <div class="por js-preco">R$ 37,90</div>
       <a class="btn js-comprar" href="#comprar">Quero meu ebook agora</a>
       <div class="pequeno">Pagamento seguro pela Kiwify · acesso imediato por e-mail</div>
       <div class="garantia"><b>7 dias</b><span>de garantia. Se não gostar, você pede o reembolso dentro de 7 dias após a compra.</span></div>
@@ -215,13 +241,41 @@
   <p>Este produto não substitui orientação médica ou nutricional. Os resultados variam de pessoa para pessoa e dependem da dedicação a uma alimentação equilibrada e à prática de atividade física.</p>
 </footer>
 
-<div class="fixo"><span><strong class="js-preco">R$ 37</strong></span><a class="btn js-comprar" href="#comprar">Quero meu ebook</a></div>
+<div class="fixo"><span><strong class="js-preco">R$ 37,90</strong></span><a class="btn js-comprar" href="#comprar">Quero meu ebook</a></div>
 
 <script>
   const c = window.CONFIG;
   document.querySelectorAll('.js-preco').forEach(e => e.textContent = c.PRECO);
   document.querySelectorAll('.js-preco-de').forEach(e => e.textContent = c.PRECO_DE);
   document.querySelectorAll('.js-comprar').forEach(e => e.href = c.LINK_COMPRA);
+
+  // Edição Carnaval: contagem até 9/2/2027. Depois disso a página volta sozinha ao normal.
+  const CARNAVAL = new Date('2027-02-09T00:00:00-03:00');
+  const INICIO_IDEAL = new Date('2027-01-13T00:00:00-03:00'); // 4 semanas antes
+  const doisDig = n => String(n).padStart(2, '0');
+  function tique() {
+    const falta = CARNAVAL - new Date();
+    if (falta <= 0) { document.body.classList.add('fim-carnaval'); return false; }
+    const d = Math.floor(falta / 864e5), h = Math.floor(falta / 36e5) % 24, m = Math.floor(falta / 6e4) % 60, s = Math.floor(falta / 1e3) % 60;
+    document.querySelectorAll('.js-d,.js-dias').forEach(e => e.textContent = d);
+    document.querySelectorAll('.js-h').forEach(e => e.textContent = doisDig(h));
+    document.querySelectorAll('.js-m').forEach(e => e.textContent = doisDig(m));
+    document.querySelectorAll('.js-s').forEach(e => e.textContent = doisDig(s));
+    if (new Date() >= INICIO_IDEAL) document.querySelectorAll('.js-prazo').forEach(e => e.textContent = 'Ainda dá tempo de começar antes do Carnaval: cada semana do plano conta. ');
+    return true;
+  }
+  if (tique()) setInterval(tique, 1000);
+
+  // confetes discretos no topo
+  const hero = document.querySelector('.hero'), cores = ['#D9668B','#8E6BBF','#4FAE8F','#E8806A','#F2B84B'];
+  if (!document.body.classList.contains('fim-carnaval')) for (let i = 0; i < 26; i++) {
+    const c2 = document.createElement('span'); c2.className = 'confete';
+    const x = i * 37 % 100; // confetes só nas bordas, longe do texto
+    c2.style.left = (x < 50 ? x * 0.08 : 50 + x * 0.48) + '%'; c2.style.top = (i * 53 % 100) + '%';
+    c2.style.background = cores[i % cores.length]; c2.style.transform = 'rotate(' + (i * 47 % 90) + 'deg)';
+    if (i % 3 === 0) c2.style.borderRadius = '50%';
+    hero.appendChild(c2);
+  }
 </script>
 </body>
 </html>
