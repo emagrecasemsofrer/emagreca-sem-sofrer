@@ -97,6 +97,8 @@
   .contagem { display:flex; gap:10px; margin:0 0 26px; flex-wrap:wrap; }
   .contagem div { background:#fff; border-radius:14px; padding:10px 14px; min-width:76px; text-align:center; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--suave); box-shadow:0 6px 18px rgba(142,107,191,.14); }
   .contagem b { display:block; font-family:'Playfair Display',serif; font-size:34px; color:var(--rosa); line-height:1.1; letter-spacing:0; }
+  .timer-oferta { display:inline-block; background:var(--rosa); color:#fff; font-weight:800; border-radius:40px; padding:10px 22px; margin:4px 0 18px; font-size:15px; }
+  .timer-oferta b { font-size:20px; font-variant-numeric:tabular-nums; margin-left:4px; }
   .caixa-oferta .contagem { justify-content:center; margin:6px 0 22px; }
   .confete { position:absolute; width:12px; height:12px; border-radius:3px; opacity:.55; pointer-events:none; }
   .hero { position:relative; }
@@ -213,9 +215,7 @@
         <li>Passo a passo para calcular sua meta de calorias</li>
         <li>Leia no celular, no computador ou imprima</li>
       </ul>
-      <div class="contagem so-carnaval" aria-label="Tempo até o Carnaval">
-        <div><b class="js-d">--</b>dias</div><div><b class="js-h">--</b>horas</div><div><b class="js-m">--</b>min</div><div><b class="js-s">--</b>seg</div>
-      </div>
+      <div class="timer-oferta">Oferta por tempo limitado · termina em <b class="js-timer">15:00</b></div>
       <div class="de">De <span class="js-preco-de">R$ 97</span></div>
       <div class="por js-preco">R$ 37,90</div>
       <a class="btn js-comprar" href="#comprar">Quero meu ebook agora</a>
@@ -265,6 +265,12 @@
     return true;
   }
   if (tique()) setInterval(tique, 1000);
+
+  // cronômetro de 15 minutos da oferta (recomeça a cada visita)
+  let restante = 15 * 60;
+  const timer = document.querySelector('.js-timer');
+  const passo = () => { timer.textContent = doisDig(Math.floor(restante / 60)) + ':' + doisDig(restante % 60); if (restante > 0) restante--; };
+  passo(); setInterval(passo, 1000);
 
   // confetes discretos no topo
   const hero = document.querySelector('.hero'), cores = ['#D9668B','#8E6BBF','#4FAE8F','#E8806A','#F2B84B'];
